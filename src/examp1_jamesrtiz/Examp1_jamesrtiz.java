@@ -22,11 +22,18 @@ public class Examp1_jamesrtiz {
                     break;
                 case 2:
                     sc.nextLine();
-                    System.out.println("ingrese la caadena principal");
+                    System.out.println("ingrese la cadena principal");
                     String cadeprin = sc.nextLine();
                     System.out.println("ingrese la cadena a buscar");
                     String cadebus = sc.next();
-                    ejercicio2(cadeprin,cadebus);
+                    cadeprin = cadeprin.toLowerCase();
+                    cadebus = cadebus.toLowerCase();
+                    int r =  ejercicio2(cadeprin,cadebus);
+                    if (r==1){
+                        System.out.println("La cadena principa; si con tiene la subcadena");
+                    }else{
+                        System.out.println("la cadena principal no contiene la subcadena");
+                    }
                     break;
                 case 3 :
                     ejercicio3();
@@ -95,39 +102,60 @@ public class Examp1_jamesrtiz {
     
     public static void ejercicio3(){
         
-        String cadena,acumulador, letra, remplazar;
+        String cadena,acumulador, buscar, remplazar;
         sc.nextLine();
          System.out.println("ingrese una cadena");
          cadena=sc.nextLine();
          cadena = cadena.toLowerCase();
          System.out.println("Ingrese palabra a buscar ");
-         letra =sc.next();
+         buscar =sc.next();
          System.out.println("ingrese la palabra de remplazo ");
          remplazar=sc.next();
-         acumulador="";
-        
-    }
-    public static void ejercicio2(String x , String y){
-        int rest;
-        for (int i = 0;i< x.length();i++ ){
-            rest = 1;
-            for (int j = 0; j< y.length();j++){
-                if (x.charAt(i+j)!=y.charAt(j) ){
-                  rest=0;  
+         for (int i = 0;i<= cadena.length()-buscar.length();i++ ){
+            int rest = 0;
+            for (int j = 0; j< buscar.length();j++){
+                if (cadena.charAt(i+j) ==buscar.charAt(j) ){
+                  rest++;  
                 }
             }
-            
+            if (rest == buscar.length()){
+            String antes =" ";
+            String despue =" ";
+            for (int k = 0; k < i ;k++   ){
+                antes+=cadena.charAt(k);
+            }
+            for (int k = i+buscar.length();k<cadena.length();k++){
+                despue+=cadena.charAt(k);
+            }
+                System.out.println(antes+remplazar+despue);
+            } 
+             
         }
-        if (rest ==1){
-            System.out.println("la cadena principal SI contiene la subcadena");
-            
-        }else {
-            System.out.println("la cadena NO contiene la subcadena");
-        }
+          System.out.println("la palabra "+buscar+"no fue encontrada en la cadena");
+
+         
+         
         
     }
+    public static int ejercicio2(String x , String y){
+        
+        for (int i = 0;i<= x.length()-y.length();i++ ){
+            int rest = 0;
+            for (int j = 0; j< y.length();j++){
+                if (x.charAt(i+j) ==y.charAt(j) ){
+                  rest++;  
+                }
+            }
+            if (rest == y.length()){
+                return 1;
+            } 
+             
+        }
+      
+        return 0;
+    }
     
-    
+     
     
     
 }
