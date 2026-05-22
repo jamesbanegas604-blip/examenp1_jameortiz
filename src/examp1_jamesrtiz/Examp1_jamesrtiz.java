@@ -21,8 +21,15 @@ public class Examp1_jamesrtiz {
                     ejercicio1();
                     break;
                 case 2:
+                    sc.nextLine();
+                    System.out.println("ingrese la caadena principal");
+                    String cadeprin = sc.nextLine();
+                    System.out.println("ingrese la cadena a buscar");
+                    String cadebus = sc.next();
+                    ejercicio2(cadeprin,cadebus);
                     break;
                 case 3 :
+                    ejercicio3();
                     break;
                 case 4 :
                     System.out.println("cheque bro ");
@@ -58,7 +65,7 @@ public class Examp1_jamesrtiz {
         while (num.length()<8){
             char bina = ' ';
             System.out.println("ingrse un numero");
-            bina = sc.next().charAt(0);
+            bina = sc.next().charAt(0) ;
             while (bina!= '0' && bina!= '1'){
                 System.out.println("debe ser 1 o 0");
                 bina = sc.next().charAt(0);
@@ -69,11 +76,59 @@ public class Examp1_jamesrtiz {
         }
          System.out.println(num);
         i=num.length()-1;
+        int potencia = 0;
+       
+        int decim=0;
         while (i>=0){
-            System.out.print(num.charAt(i));
+           
+            if (num.charAt(i)=='1'){
+                
+                 decim+=Math.pow(2,potencia);
+                
+            }
+            potencia++;
             i--;
         }
+        System.out.println("binario: "+ num +" ---> decimal: "+decim);
+        
     }
-
+    
+    public static void ejercicio3(){
+        
+        String cadena,acumulador, letra, remplazar;
+        sc.nextLine();
+         System.out.println("ingrese una cadena");
+         cadena=sc.nextLine();
+         cadena = cadena.toLowerCase();
+         System.out.println("Ingrese palabra a buscar ");
+         letra =sc.next();
+         System.out.println("ingrese la palabra de remplazo ");
+         remplazar=sc.next();
+         acumulador="";
+        
+    }
+    public static void ejercicio2(String x , String y){
+        int rest;
+        for (int i = 0;i< x.length();i++ ){
+            rest = 1;
+            for (int j = 0; j< y.length();j++){
+                if (x.charAt(i+j)!=y.charAt(j) ){
+                  rest=0;  
+                }
+            }
+            
+        }
+        if (rest ==1){
+            System.out.println("la cadena principal SI contiene la subcadena");
+            
+        }else {
+            System.out.println("la cadena NO contiene la subcadena");
+        }
+        
+    }
+    
+    
+    
     
 }
+
